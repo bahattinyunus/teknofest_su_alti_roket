@@ -1,5 +1,11 @@
 # 🛠️ Uçuş Kontrol Kartı (FC) PCB Tasarım ve Üretim Kılavuzu
 
+<div align="center">
+  <img src="../../media/brand/marine_avionics_pcb_stack.jpg" alt="4 Katmanlı Marin Aviyonik PCB Yığını" width="100%">
+  <br>
+  <em>Akrilik Basınç Tüpü İçinde Anodize Raylara Monteli 4 Katmanlı Marin Aviyonik PCB Yığını</em>
+</div>
+
 Bu kılavuz, su altı otonom roketi aviyonik kartının (Cemalettin & Gökhan referans mimarisi) 4 katmanlı PCB yerleşimi, termal yönetimi ve marin ortamlara karşı korunması için kritik tasarım kurallarını içerir.
 
 ---

@@ -1,5 +1,9 @@
 # 🌊 Simülasyon Ortamı (Simulation & SIL)
 
+<div align="center">
+  <img src="../media/diagrams/stage1_stage2_6dof_trajectory.svg" alt="6-DoF Kapalı Çevrim Görev Yörüngeleri" width="100%">
+</div>
+
 Bu dizin, TEKNOFEST 2026 Su Altı Roketi için açık döngü ve kapalı döngü (SIL — Software-in-the-Loop) fizik simülatörlerini barındırır.
 
 ## Modüller

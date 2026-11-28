@@ -1,5 +1,11 @@
 # 🚀 Torpido Gövdesi Mekanik ve Hidrodinamik Tasarım Kılavuzu
 
+<div align="center">
+  <img src="../media/brand/subsea_pressure_hull_exploded.jpg" alt="150mm Çift O-Ring Basınç Gövdesi Patlatılmış CAD Görünümü" width="100%">
+  <br>
+  <em>Ø150 mm Akrilik Basınç Tüpü, Çift Viton O-Ring Kanallı Alüminyum Kapak, Basınç Sensörü Portu ve WetLink Penetratörler</em>
+</div>
+
 Bu doküman, TEKNOFEST ve Roketsan yarışma şartnamesine tam uyumlu, minimum sürtünme katsayısına ($C_d \le 0.18$) ve yüksek hidrostatik dayanıklılığa sahip torpido gövde tasarımı için mühendislik parametrelerini sunar.
 
 ---

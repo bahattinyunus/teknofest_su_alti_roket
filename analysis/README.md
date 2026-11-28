@@ -1,5 +1,9 @@
 # 📊 Mühendislik Analiz ve Simülasyon Araçları (Analysis)
 
+<div align="center">
+  <img src="../media/diagrams/rocket_ballistics_and_hull_safety.svg" alt="Roket Balistiği ve Basınç Gövdesi Emniyet Analizi" width="100%">
+</div>
+
 Bu dizin, otonom su altı roketi için hidrodinamik direnç hesaplamaları, itki-motor eşleşmesi, su altı basınç gövdesi dayanım analizleri ve kontrol kanatçığı polar modellemelerini içerir.
 
 ---

@@ -186,6 +186,10 @@ Dünya genelinde ve Türkiye'de üniversite takımlarının, araştırma enstit�
 
 ## 📐 Torpido Hidrodinamiği ve Kontrol Kanatçığı Analizi: Haç (+) vs X-Rudder (X)
 
+<div align="center">
+  <img src="media/diagrams/x_rudder_vs_cruciform.svg" alt="Haç (+) vs X-Rudder (X) Kontrol Kanatçığı Mimarisi" width="100%">
+</div>
+
 Torpido gövdeli araçlarda kontrol momentleri, kanatçıklar üzerinden geçen akışkan hızının ürettiği kaldırma kuvveti ($L$) ile oluşturulur:
 
 $$L = \frac{1}{2} \rho v_x^2 A_{fin} C_L(\alpha)$$
@@ -267,7 +271,19 @@ sequenceDiagram
 
 ---
 
-## 🔌 Referans Donanım ve Aviyonik Topolojisi
+## 🔌 Referans Donanım, Marin PCB ve Basınç Gövdesi Topolojisi
+
+<div align="center">
+  <img src="media/brand/marine_avionics_pcb_stack.jpg" alt="4 Katmanlı Marin Aviyonik PCB Yığını ve Akrilik Basınç Gövdesi" width="49%">
+  <img src="media/brand/subsea_pressure_hull_exploded.jpg" alt="150mm Çift O-Ring Basınç Gövdesi Patlatılmış CAD Görünümü" width="49%">
+  <br>
+  <em>Sol: Akrilik basınç tüpü içinde 4 katmanlı marin PCB yığını (STM32 + ESP32 + IMU) &nbsp;|&nbsp; Sağ: Çift Viton O-Ring ve WetLink penetratörlü alüminyum kapak patlatılmış CAD görünümü</em>
+</div>
+
+<div align="center">
+  <br>
+  <img src="media/diagrams/stm32_freertos_fota_architecture.svg" alt="STM32F407 FreeRTOS ESP32-S3 FOTA ve 2026 V1.6 Güvenlik Mimarisi" width="100%">
+</div>
 
 Tüm takımlar için önerilen Uçuş Kontrol Kartı (FC) topolojisi; sahada karşılaşılabilecek tüm kriz senaryolarına karşı yedekli donanımsal hatlar ve izole güç katmanı ile kurgulanmalıdır.
 
@@ -373,7 +389,13 @@ python src/gcs/dashboard.py
 
 ---
 
-## 🌊 6-DoF Doğrusal Olmayan Hidrodinamik Simülasyon
+## 🌊 6-DoF Doğrusal Olmayan Hidrodinamik Simülasyon, Balistik & Yapısal Analiz
+
+<div align="center">
+  <img src="media/diagrams/stage1_stage2_6dof_trajectory.svg" alt="Kapalı Çevrim 6-DoF Aşama-1 ve Aşama-2 Görev Yörüngeleri" width="100%">
+  <br><br>
+  <img src="media/diagrams/rocket_ballistics_and_hull_safety.svg" alt="Aşama-2 Model Roket Balistik Yörüngeleri ve 10m Basınç Gövdesi Emniyet Katsayıları" width="100%">
+</div>
 
 Naval mimaride uluslararası standart olan **Fossen (2011)** su altı hareket denklemleri temel alınarak 6 serbestlik dereceli (Surge, Sway, Heave, Roll, Pitch, Yaw) simülasyon ortamı kurgulanmıştır:
 

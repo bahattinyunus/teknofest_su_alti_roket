@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0f1b33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="400" rx="16" fill="url(#bg3)"/>
+  <text x="40" y="42" fill="#00d2ff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">STAGE-2 MODEL ROCKET BALLISTICS &amp; 10m PRESSURE HULL SAFETY</text>
+  <text x="40" y="64" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Live engineering data from analysis/ballistics &amp; analysis/structural (2026 V1.6: 10m depth, FOS ≥ 1.5)</text>
+
+  <!-- Left: Ballistics -->
+  <rect x="40" y="82" width="490" height="285" rx="12" fill="#0b1325" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="70" y="100" width="430" height="215" fill="#070e1d" stroke="#334155"/>
+  <polyline points="70.1,314.8 70.3,314.2 70.7,313.4 71.3,312.3 72.1,311.1 73.1,309.7 74.2,308.4 75.6,307.0 77.2,305.7 79.0,304.4 81.0,303.2 83.2,302.1 85.6,301.2 88.2,300.4 91.0,299.7 94.0,299.3 97.1,299.1 100.3,299.1 103.5,299.3 106.6,299.8 109.7,300.5 112.7,301.4 115.8,302.5 118.8,303.9 121.7,305.4 124.7,307.2 127.6,309.2 130.5,311.4 133.4,313.8" fill="none" stroke="#38bdf8" stroke-width="2.8"/><polyline points="70.1,314.8 70.3,314.1 70.8,313.1 71.4,311.8 72.3,310.2 73.3,308.5 74.6,306.6 76.1,304.6 77.8,302.6 79.7,300.6 81.8,298.5 84.2,296.5 86.8,294.5 89.6,292.6 92.6,290.7 95.9,288.9 99.4,287.3 103.0,285.8 106.9,284.5 111.0,283.3 115.3,282.2 119.8,281.4 124.5,280.8 129.3,280.4 134.4,280.1 139.4,280.2 144.3,280.4 149.1,280.9 153.9,281.6 158.6,282.5 163.3,283.6 167.9,284.9 172.4,286.5 176.8,288.2 181.3,290.2 185.6,292.3 189.9,294.7 194.1,297.2 198.3,300.0 202.5,302.9 206.5,306.0 210.6,309.4 214.6,312.9" fill="none" stroke="#10b981" stroke-width="2.8"/><polyline points="70.1,314.7 70.4,313.9 70.9,312.7 71.6,311.1 72.5,309.2 73.6,307.0 75.0,304.5 76.6,301.9 78.4,299.1 80.5,296.1 82.9,293.1 85.4,290.0 88.3,286.7 91.3,283.5 94.6,280.2 98.1,277.0 101.9,273.7 105.9,270.5 110.1,267.3 114.6,264.1 119.2,261.1 124.1,258.1 129.3,255.2 134.6,252.5 140.1,249.8 145.9,247.3 151.8,245.0 158.0,242.8 164.3,240.7 170.8,238.9 177.5,237.2 184.3,235.7 191.4,234.4 198.6,233.2 205.9,232.4 213.1,231.7 220.2,231.3 227.1,231.1 233.9,231.1 240.6,231.4 247.1,231.9 253.5,232.6 259.8,233.5 266.0,234.7 272.1,236.0 278.1,237.6 284.0,239.3 289.8,241.3 295.5,243.4 301.1,245.7 306.6,248.3 312.0,251.0 317.4,253.9 322.7,257.0 327.8,260.2 333.0,263.7 338.0,267.3 343.0,271.1 347.9,275.0 352.7,279.2 357.5,283.5 362.2,288.0 366.8,292.6 371.4,297.4 375.9,302.4 380.4,307.5 384.8,312.8" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+  <text x="305" y="115" fill="#38bdf8" font-family="Consolas, monospace" font-size="12">■ Estes D12-5: Apogee 6.82m</text><text x="305" y="133" fill="#10b981" font-family="Consolas, monospace" font-size="12">■ Estes E12-6: Apogee 14.95m</text><text x="305" y="151" fill="#f59e0b" font-family="Consolas, monospace" font-size="12">■ Estes F15-6: Apogee 35.97m</text>
+  <text x="70" y="340" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Atmospheric Rocket Trajectory (Launch Pitch = 42°, Wind = 1.5 m/s)</text>
+  <text x="70" y="357" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">X: 0–800m Downrange | Y: 0–90m Altitude | Static Margin: 1.67 calibers</text>
+
+  <!-- Right: Pressure Hull -->
+  <rect x="580" y="82" width="500" height="285" rx="12" fill="#0b1325" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="615" y="110" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Buckling Safety Factor at 10m Depth (Ø150mm × 5mm Wall)</text>
+  <text x="615" y="135" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">PMMA Acrylic</text><rect x="615" y="145" width="72.6" height="24" rx="5" fill="#38bdf8" fill-opacity="0.85"/><text x="697.6" y="162" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">FOS=4.54 (Max 45.4m)</text><text x="615" y="203" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Polycarbonate</text><rect x="615" y="213" width="56.6" height="24" rx="5" fill="#f59e0b" fill-opacity="0.85"/><text x="681.6" y="230" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">FOS=3.54 (Max 35.4m)</text><text x="615" y="271" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Al 6061-T6</text><rect x="615" y="281" width="320.0" height="24" rx="5" fill="#10b981" fill-opacity="0.85"/><text x="945.0" y="298" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">FOS=98.5 (Max 985.0m)</text>
+  <text x="615" y="352" fill="#10b981" font-family="Consolas, monospace" font-size="12">All materials exceed TEKNOFEST 2026 V1.6 minimum FOS ≥ 1.5 requirement</text>
+</svg>
