@@ -51,10 +51,19 @@ Su altı roketi konsepti; geleneksel ROV (Remotely Operated Vehicle) sistemlerin
 
 ---
 
-## 📖 Kapsamlı Mühendislik Rehberi ve Vaka Analizi
+## 📖 Kapsamlı Mühendislik Rehberi, Kaynak Kütüphanesi ve Vaka Analizi
 
 > 🔗 Donanım tasarımından FreeRTOS DMA yapılandırmasına, I2C Bus Lock kriz yönetiminden FOTA mimarisine kadar tüm teknik ayrıntılar için ana raporu inceleyin:  
 > **👉 [Şampiyon Roketin Mühendislik Anatomisi: STM32, FreeRTOS ve FOTA ile Su Altı Otonomisi](docs/ENGINEERING_ANATOMY.md)**
+>
+> 🌐 **110+ Doğrulanmış Mühendislik Kaynağı, Datasheet, Makale ve Açık Kaynak Repo Kütüphanesi:**  
+> **👉 [TEKNOFEST 2026 Açık Kaynak Kütüphanesi ve Doğrulanmış Linkler](docs/OPEN_SOURCE_RESOURCES_AND_LINKS.md)**
+
+<div align="center">
+  <img src="media/brand/auv_rocket_cutaway.jpg" alt="800mm x 150mm Myring Su Altı Roketi Teknik Kesit Mimarisi" width="100%">
+  <br>
+  <em>800 mm × 150 mm Myring Torpido Gövde, Kuru Roket Haznesi, STM32F407 + ESP32-S3 Aviyonik, Balast ve X-Rudder 4 Kanatçık Mimarisi</em>
+</div>
 
 ---
 
@@ -219,6 +228,12 @@ $$\begin{bmatrix} \delta_1 \\ \delta_2 \\ \delta_3 \\ \delta_4 \end{bmatrix} = \
 
 ## 🚀 Su-Hava Faz Geçişi ve Balistik Roket Ateşleme Fiziği
 
+<div align="center">
+  <img src="media/brand/stage2_yunuslama_launch.jpg" alt="Aşama-2 Yunuslama Su-Hava Faz Geçişi ve Roket Ateşleme" width="100%">
+  <br>
+  <em>Aşama-2 Yunuslama (+38° Pitch) ile Su Yüzeyinden Çıkış ve Model Roket Otonom Ateşleme Sekansı</em>
+</div>
+
 Yarışmanın en kritik etabı olan **Görev 2 (Yunuslama ve Model Roket Ateşleme)**, akışkanlar mekaniği ile atmosferik balistik faz geçişinin kesiştiği alandır:
 
 ```mermaid
@@ -381,10 +396,11 @@ teknofest_su_alti_roket/
 ├── .github/
 │   └── workflows/ci.yml         # GitHub Actions otomatik test ve CI/CD hattı
 ├── docs/
-│   ├── ENGINEERING_ANATOMY.md      # Şampiyon Roketin Mühendislik Anatomisi (Detaylı Vaka Raporu)
-│   ├── COMPETITOR_ANALYSIS_2026.md # 2026 V1.6 Şartnamesi Odağında En Yakın Takımlar & Açık Kaynak Analizi
-│   ├── specs/                      # Yarışma şartnameleri (Roketsan 2026 V1.6)
-│   └── reports/                    # OTR, KTR ve Final tasarım rapor şablonları
+│   ├── ENGINEERING_ANATOMY.md           # Şampiyon Roketin Mühendislik Anatomisi (Detaylı Vaka Raporu)
+│   ├── COMPETITOR_ANALYSIS_2026.md      # 2026 V1.6 Şartnamesi Odağında En Yakın Takımlar & Açık Kaynak Analizi
+│   ├── OPEN_SOURCE_RESOURCES_AND_LINKS.md # 110+ Doğrulanmış Datasheet, Makale, Simülatör ve GitHub Link Kütüphanesi
+│   ├── specs/                           # Yarışma şartnameleri (Roketsan 2026 V1.6)
+│   └── reports/                         # OTR, KTR ve Final tasarım rapor şablonları
 ├── firmware/                    # STM32F407VG + FreeRTOS + FOTA Üretim Kodları
 │   ├── include/                 # Header dosyaları (ESKF, Control Allocation, PID, Sürücüler)
 │   ├── src/                     # C/C++ kaynak kodları (Gatekeeper, Görev Yöneticisi)
