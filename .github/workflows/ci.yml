@@ -7,8 +7,8 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
-    name: Run Python Tests & Vehicle Dynamics
+  test-python:
+    name: Run Python Tests & 6-DoF Vehicle Dynamics
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -28,6 +28,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy
 
-      - name: Run Test Suite
+      - name: Run Python Test Suite
         run: |
           python -m unittest discover tests -v
+
+  test-firmware-host:
+    name: Compile & Run Native C/C++ Firmware Host Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build & Execute C/C++ Firmware Host Unit Tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Ifirmware/include -Ifirmware/include/mission -c firmware/src/mission/mission_manager.c -o /tmp/mission_manager.o
+          g++ -std=c++17 -Wall -Wextra -Ifirmware/include tests/cpp/test_firmware_host.cpp /tmp/mission_manager.o -lm -o /tmp/test_firmware_host
+          /tmp/test_firmware_host

@@ -1,4 +1,5 @@
 #include "software_watchdog.h"
+#include "gatekeeper_task.h"
 #include <string.h>
 
 #if defined(STM32F407xx) && defined(USE_HAL_DRIVER)
@@ -55,9 +56,14 @@ void vSoftwareWatchdogTask(void *pvParameters) {
         vTaskDelay(pdMS_TO_TICKS(50)); /* Check twice per 100ms window */
 
         if (!SoftwareWatchdog_CheckHealth()) {
-            /* Trigger safe emergency descent and hardware reset */
+            /* Trigger safe emergency motor cut, neutralize fins, then reset */
+            Gatekeeper_SendCommand(ACTUATOR_MAIN_MOTOR, PWM_NEUTRAL_MICROSECONDS);
+            Gatekeeper_SendCommand(ACTUATOR_FIN_TOP, PWM_NEUTRAL_MICROSECONDS);
+            Gatekeeper_SendCommand(ACTUATOR_FIN_BOTTOM, PWM_NEUTRAL_MICROSECONDS);
+            Gatekeeper_SendCommand(ACTUATOR_FIN_LEFT, PWM_NEUTRAL_MICROSECONDS);
+            Gatekeeper_SendCommand(ACTUATOR_FIN_RIGHT, PWM_NEUTRAL_MICROSECONDS);
 #if defined(STM32F407xx) && defined(USE_HAL_DRIVER)
-            /* Cut motor power and surface */
+            vTaskDelay(pdMS_TO_TICKS(20));
             NVIC_SystemReset();
 #endif
         }

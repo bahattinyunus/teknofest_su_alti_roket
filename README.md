@@ -400,6 +400,7 @@ teknofest_su_alti_roket/
 │   └── HATCH_AND_ROCKET_POD.md    # Kuru roket bölmesi, mekanik kapak ve ateşleme güvenliği
 ├── analysis/                    # Mühendislik Analiz ve Hesaplama Araçları
 │   ├── ballistics/              # Aşama 2 su-hava faz geçişi ve model roket yörünge/stabilite analizi
+│   ├── hydrostatics/            # Sephiye, CG/CB metasantrik kararlılık ve balast trim hesabı
 │   ├── scoring/                 # 2026 V1.6 resmi puanlama, ebat bonusu ve baraj hesaplayıcı
 │   ├── propulsion/              # İtki-sürüklenme eşleşmesi ve Li-Po enerji bütçesi
 │   ├── structural/              # Basınç gövdesi gerilme ve elastik burkulma analizi
@@ -410,11 +411,12 @@ teknofest_su_alti_roket/
 ├── sim/
 │   ├── mission_simulator.py     # Görev 1 & Görev 2 kinematik görev simülatörü
 │   ├── six_dof_dynamics.py      # 6-DoF Fossen (RK4 + Coriolis + akıntı + stall) dinamik modeli
-│   └── closed_loop_6dof_sim.py  # Kapalı çevrim 6-DoF SIL simülatörü (ILOS + PID + X-Rudder + Interlock)
+│   ├── closed_loop_6dof_sim.py  # Kapalı çevrim 6-DoF SIL simülatörü (ILOS + PID + X-Rudder + Interlock)
+│   └── monte_carlo_runner.py    # Akıntı, itki sapması ve kanatçık arızası için Monte Carlo doğrulama
 ├── src/
 │   ├── navigation/              # ESKF, PID, ILOS Güdüm, Arıza Toleranslı X-Rudder, Safe-to-Arm, Akustik
-│   └── gcs/                     # Web GCS Dashboard (--6dof canlı fizik modu) ve Blackbox log parser
-└── tests/                       # 38 adet birim testi (6-DoF, SIL, ILOS, Balistik, Puanlama, ESKF) (100% Pass)
+│   └── gcs/                     # Web GCS Dashboard (--6dof), CRC-16 FOTA Protokolü ve Blackbox parser
+└── tests/                       # 46 Python birim testi + Yerel C/C++ Firmware Host Testleri (100% Pass)
 ```
 
 ---
@@ -433,8 +435,14 @@ teknofest_su_alti_roket/
 ## 💻 Simülasyon, Analiz ve Testleri Çalıştırma
 
 ```bash
-# Tüm birim testleri koşturma (38 test, 100% Pass)
+# Tüm Python birim testlerini koşturma (46 test, 100% Pass)
 python -m unittest discover tests -v
+
+# Monte Carlo 6-DoF gürbüzlük doğrulaması (akıntı + itki sapması + tek kanatçık arızası)
+python sim/monte_carlo_runner.py
+
+# Hidrostatik sephiye, CG/CB metasantrik kararlılık ve balast trim analizi
+python analysis/hydrostatics/buoyancy_and_trim.py
 
 # Web tabanlı GCS Telemetri Paneli (http://localhost:8080) — canlı 6-DoF fizik modu için --6dof ekleyin
 python src/gcs/dashboard.py --6dof

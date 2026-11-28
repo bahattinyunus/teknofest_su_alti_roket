@@ -56,3 +56,13 @@ python analysis/ballistics/water_exit_and_rocket_trajectory.py
 ```bash
 python analysis/scoring/competition_score_calculator.py
 ```
+
+---
+
+### 6. `hydrostatics/buoyancy_and_trim.py`
+* **Kütle & CG/CB Bütçesi:** Bileşen bazlı kuru kütle, deniz suyu (1025 kg/m³) / tatlı su (1000 kg/m³) kaldırma kuvveti ve net sephiye hesabı.
+* **Metasantrik Kararlılık ($\overline{BG}$):** Statik trim açısı, roket ateşleme öncesi/sonrası sephiye değişimi ve hedef pozitif sephiye için balast önerisi.
+
+```bash
+python analysis/hydrostatics/buoyancy_and_trim.py
+```

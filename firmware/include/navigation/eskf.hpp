@@ -82,6 +82,14 @@ public:
         }
         return result;
     }
+
+    Matrix operator*(float scalar) const {
+        Matrix result;
+        for (size_t i = 0; i < Rows * Cols; ++i) {
+            result.data[i] = data[i] * scalar;
+        }
+        return result;
+    }
 };
 
 /**
