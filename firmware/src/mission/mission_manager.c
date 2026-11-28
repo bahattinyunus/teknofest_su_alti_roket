@@ -1,6 +1,7 @@
 #include "mission_manager.h"
 #include "gatekeeper_task.h"
 #include <stddef.h>
+#include <math.h>
 
 #if defined(STM32F407xx) && defined(USE_HAL_DRIVER)
   #include "stm32f4xx_hal.h"
@@ -19,6 +20,14 @@
 
 static QueueHandle_t commandQ = NULL;
 static MissionState_t s_currentState = MISSION_STATE_STANDBY;
+static MissionTelemetry_t s_telemetry = {
+    .depth_m = 2.0f,
+    .pitch_deg = 0.0f,
+    .roll_deg = 0.0f,
+    .hatch_open = false,
+    .estop_triggered = false,
+    .uptime_ms = 0U
+};
 
 void Mission_Init(void) {
 #if defined(STM32F407xx) && defined(USE_HAL_DRIVER)
@@ -27,6 +36,36 @@ void Mission_Init(void) {
     }
 #endif
     s_currentState = MISSION_STATE_STANDBY;
+    s_telemetry.hatch_open = false;
+    s_telemetry.estop_triggered = false;
+}
+
+void Mission_UpdateTelemetry(const MissionTelemetry_t *telem) {
+    if (telem != NULL) {
+        s_telemetry = *telem;
+    }
+}
+
+bool Mission_IsSafeToArm(void) {
+    if (s_telemetry.estop_triggered) {
+        return false;
+    }
+    if (s_telemetry.uptime_ms < MISSION_POWERON_LOCKOUT_MS) {
+        return false;
+    }
+    if (s_telemetry.depth_m >= MISSION_SAFE_SURFACE_DEPTH_M) {
+        return false;
+    }
+    if (s_telemetry.pitch_deg < MISSION_SAFE_MIN_PITCH_DEG) {
+        return false;
+    }
+    if (fabsf(s_telemetry.roll_deg) > MISSION_SAFE_MAX_ROLL_DEG) {
+        return false;
+    }
+    if (!s_telemetry.hatch_open) {
+        return false;
+    }
+    return true;
 }
 
 bool Mission_SendCommand(MissionCommandType_t type, float param) {
@@ -50,20 +89,31 @@ void vMissionExecutionTask(void *pvParameters) {
     (void)pvParameters;
 
 #if defined(STM32F407xx) && defined(USE_HAL_DRIVER)
-    /* 90-second mandatory pre-run waiting & stabilization window per competition rules */
-    s_currentState = MISSION_STATE_CALIBRATING_90S;
-    vTaskDelay(pdMS_TO_TICKS(90000));
+    /* TEKNOFEST 2026 V1.6: min 60s lockout after power-on, pinger starts 10s before motion */
+    s_currentState = MISSION_STATE_CALIBRATING_60S;
+    vTaskDelay(pdMS_TO_TICKS(MISSION_POWERON_LOCKOUT_MS - MISSION_PINGER_PRE_WARN_MS));
+
+    s_currentState = MISSION_STATE_PINGER_WARNING_10S;
+    /* Activate underwater acoustic pinger / buzzer GPIO */
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_9, GPIO_PIN_SET);
+    vTaskDelay(pdMS_TO_TICKS(MISSION_PINGER_PRE_WARN_MS));
 
     s_currentState = MISSION_STATE_STANDBY;
 
     MissionCommand_t rxCmd;
     for (;;) {
         if (xQueueReceive(commandQ, &rxCmd, portMAX_DELAY) == pdTRUE) {
+            if (s_telemetry.estop_triggered && rxCmd.type != CMD_DISARM && rxCmd.type != CMD_EMERGENCY_SURFACE) {
+                continue;
+            }
+
             switch (rxCmd.type) {
                 case CMD_ARM:
-                    s_currentState = MISSION_STATE_ARMED;
-                    /* Arm main motor ESC with neutral throttle */
-                    Gatekeeper_SendCommand(ACTUATOR_MAIN_MOTOR, PWM_NEUTRAL_MICROSECONDS);
+                    if (s_telemetry.uptime_ms >= MISSION_POWERON_LOCKOUT_MS) {
+                        s_currentState = MISSION_STATE_ARMED;
+                        /* Arm main motor ESC with neutral throttle */
+                        Gatekeeper_SendCommand(ACTUATOR_MAIN_MOTOR, PWM_NEUTRAL_MICROSECONDS);
+                    }
                     break;
 
                 case CMD_SET_DEPTH:
@@ -94,15 +144,21 @@ void vMissionExecutionTask(void *pvParameters) {
                     break;
 
                 case CMD_OPEN_HATCH:
-                    Gatekeeper_SendCommand(ACTUATOR_HATCH_SERVO, 1900);
+                    if (s_telemetry.depth_m < MISSION_SAFE_SURFACE_DEPTH_M) {
+                        Gatekeeper_SendCommand(ACTUATOR_HATCH_SERVO, 1900);
+                        s_telemetry.hatch_open = true;
+                    }
                     break;
 
                 case CMD_FIRE_ROCKET:
-                    s_currentState = MISSION_STATE_ROCKET_LAUNCH;
-                    /* Fire relay / e-match */
-                    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_SET);
-                    vTaskDelay(pdMS_TO_TICKS(1000));
-                    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_RESET);
+                    /* Enforce 2026 V1.6 Safe-to-Arm Interlock before E-match energization */
+                    if (Mission_IsSafeToArm()) {
+                        s_currentState = MISSION_STATE_ROCKET_LAUNCH;
+                        /* Fire relay / e-match pulse (1000ms) */
+                        HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_SET);
+                        vTaskDelay(pdMS_TO_TICKS(1000));
+                        HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_RESET);
+                    }
                     break;
 
                 case CMD_DISARM:

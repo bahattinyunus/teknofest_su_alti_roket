@@ -244,7 +244,7 @@ sequenceDiagram
    $$M_{restoring} = \rho_{su} \cdot V \cdot g \cdot \overline{BG} \cdot \sin(\theta)$$
    Burada $\overline{BG}$, sephiye merkezi ($CB$) ile ağırlık merkezi ($CG$) arasındaki dikey mesafedir. Aracın alabora olmaması için $CB$'nin daima $CG$'nin üzerinde ($z_{CB} < z_{CG}$) olması şarttır.
 2. **Yüzey Gerilimi ve İlave Kütle (Added Mass) Ayrılması:**
-   Burun konisi su sathını terk ederken anlık hidrodinamik direnç değişimi yaşanır. Aracın geri te撃memesi için yunuslama manevrasına pozitif bir hız momentumuyla ($v_x \ge 1.8\text{ m/s}$) girilmelidir.
+   Burun konisi su sathını terk ederken anlık hidrodinamik direnç değişimi yaşanır. Aracın geri tepmemesi için yunuslama manevrasına pozitif bir hız momentumuyla ($v_x \ge 1.8\text{ m/s}$) girilmelidir.
 3. **Safe-to-Arm Güvenlik Kilidi:**
    Model roket motorunun su altındayken yanlışlıkla ateşlenmesini önlemek için uçuş yazılımında çift aşamalı yazılımsal güvenlik kilidi bulunur:
    * Basınç sensöründen okunan derinlik değeri $< 0.05\text{ m}$ olmalıdır.
@@ -399,6 +399,8 @@ teknofest_su_alti_roket/
 │   ├── MECHANICAL_DESIGN_GUIDE.md # Myring torpido geometrisi ve O-Ring conta kanalı hesabı
 │   └── HATCH_AND_ROCKET_POD.md    # Kuru roket bölmesi, mekanik kapak ve ateşleme güvenliği
 ├── analysis/                    # Mühendislik Analiz ve Hesaplama Araçları
+│   ├── ballistics/              # Aşama 2 su-hava faz geçişi ve model roket yörünge/stabilite analizi
+│   ├── scoring/                 # 2026 V1.6 resmi puanlama, ebat bonusu ve baraj hesaplayıcı
 │   ├── propulsion/              # İtki-sürüklenme eşleşmesi ve Li-Po enerji bütçesi
 │   ├── structural/              # Basınç gövdesi gerilme ve elastik burkulma analizi
 │   └── cfd/                     # Kontrol kanatçığı kaldırma/sürüklenme poları & servo torku
@@ -406,12 +408,13 @@ teknofest_su_alti_roket/
 │   ├── build_firmware.py        # Çapraz platform CubeIDE/Ninja otomatik derleyici
 │   └── flash_fota.py            # Wi-Fi üzerinden kablosuz FOTA ve kara kutu indirme aracı
 ├── sim/
-│   ├── mission_simulator.py     # Görev 1 & Görev 2 hidrodinamik görev simülatörü
-│   └── six_dof_dynamics.py      # 6-DoF Fossen doğrusal olmayan dinamik simülasyonu
+│   ├── mission_simulator.py     # Görev 1 & Görev 2 kinematik görev simülatörü
+│   ├── six_dof_dynamics.py      # 6-DoF Fossen (RK4 + Coriolis + akıntı + stall) dinamik modeli
+│   └── closed_loop_6dof_sim.py  # Kapalı çevrim 6-DoF SIL simülatörü (ILOS + PID + X-Rudder + Interlock)
 ├── src/
-│   ├── navigation/              # ESKF, PID ve Akustik Pinger Takibi (Acoustic Homing)
-│   └── gcs/                     # Web GCS Dashboard ve Blackbox log parser
-└── tests/                       # 25 adet birim testi (ESKF, 6-DoF, Akustik, Analiz) (100% Pass)
+│   ├── navigation/              # ESKF, PID, ILOS Güdüm, Arıza Toleranslı X-Rudder, Safe-to-Arm, Akustik
+│   └── gcs/                     # Web GCS Dashboard (--6dof canlı fizik modu) ve Blackbox log parser
+└── tests/                       # 38 adet birim testi (6-DoF, SIL, ILOS, Balistik, Puanlama, ESKF) (100% Pass)
 ```
 
 ---
@@ -430,17 +433,26 @@ teknofest_su_alti_roket/
 ## 💻 Simülasyon, Analiz ve Testleri Çalıştırma
 
 ```bash
-# Tüm birim testleri koşturma (25 test, 100% Pass)
-python -m unittest discover tests
+# Tüm birim testleri koşturma (38 test, 100% Pass)
+python -m unittest discover tests -v
 
-# Web tabanlı GCS Telemetri Paneli (http://localhost:8080)
-python src/gcs/dashboard.py
+# Web tabanlı GCS Telemetri Paneli (http://localhost:8080) — canlı 6-DoF fizik modu için --6dof ekleyin
+python src/gcs/dashboard.py --6dof
 
-# 6-DoF Tam Hidrodinamik Simülasyon
+# Kapalı Çevrim 6-DoF Otonom Görev Simülasyonu (ILOS + PID + X-Rudder + 2026 V1.6 Interlock)
+python sim/closed_loop_6dof_sim.py
+
+# 6-DoF Tam Hidrodinamik Simülasyon (RK4 + Coriolis + Akıntı)
 python sim/six_dof_dynamics.py
 
 # Hidrodinamik görev simülasyonunu çalıştırma (Görev 1 ve Görev 2)
 python sim/mission_simulator.py
+
+# Aşama 2 Su-Hava Faz Geçişi ve Model Roket Balistik Yörünge Analizi
+python analysis/ballistics/water_exit_and_rocket_trajectory.py
+
+# TEKNOFEST 2026 V1.6 Resmi Puanlama ve Ebat Bonusu Hesaplayıcı
+python analysis/scoring/competition_score_calculator.py
 
 # Akustik Pinger Yönelim Tespiti (TDoA)
 python src/navigation/acoustic_homing.py
@@ -458,7 +470,7 @@ python analysis/cfd/fin_lift_drag_polar.py
 ---
 
 ## 🤝 Katkıda Bulunma ve Lisans
-Bu açık kaynaklı repo, su altı otonomisi ve roket teknolojileri üzerine çalışan tüm araştırmacıların ve yarışmacı takımların ortak kullanımına ve gelişimine açıktır. Katkı sağlamak için lütfen bir Pull Request (PR) açın veya 이슈/Tartışma başlatın.
+Bu açık kaynaklı repo, su altı otonomisi ve roket teknolojileri üzerine çalışan tüm araştırmacıların ve yarışmacı takımların ortak kullanımına ve gelişimine açıktır. Katkı sağlamak için lütfen bir Pull Request (PR) açın veya Issue/Tartışma başlatın.
 
 Bu proje **[MIT Lisansı](LICENSE)** altında lisanslanmıştır.
 

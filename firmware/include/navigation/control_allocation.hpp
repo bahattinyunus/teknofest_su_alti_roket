@@ -84,10 +84,19 @@ public:
             targetAngles[3] = INV_SQRT2 * (-p + y + r);
         }
 
-        // Apply Fault-Tolerance (if a fin is jammed, zero its command or isolate)
+        // Apply Fault-Tolerance: isolate jammed fin and compensate remaining healthy fins
+        size_t activeCount = 0;
+        for (size_t i = 0; i < 4; ++i) {
+            if (finActive[i]) {
+                ++activeCount;
+            }
+        }
+        float faultGain = (config == FinConfiguration::X_RUDDER && activeCount == 3) ? (4.0f / 3.0f) : 1.0f;
         for (size_t i = 0; i < 4; ++i) {
             if (!finActive[i]) {
                 targetAngles[i] = 0.0f;
+            } else {
+                targetAngles[i] *= faultGain;
             }
         }
 

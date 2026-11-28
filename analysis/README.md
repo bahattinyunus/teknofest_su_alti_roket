@@ -36,3 +36,23 @@ python analysis/structural/pressure_hull_thickness.py
 ```bash
 python analysis/cfd/fin_lift_drag_polar.py
 ```
+
+---
+
+### 4. `ballistics/water_exit_and_rocket_trajectory.py`
+* **Su-Hava Faz Geçişi (Yunuslama):** Serbest su yüzeyini $\ge 30^\circ$ yunuslama açısıyla terk etmek için gereken minimum yaklaşma hızı, ilave kütle ayrılması ve burun çıkış yüksekliği analizi.
+* **Model Roket Balistik Yörüngesi:** Estes D12/E12/F15 ve Cesaroni G54 motor profilleri için değişken kütleli yanma, atmosferik sürüklenme, rüzgar sürüklenmesi, apogee ve menzil hesabı.
+* **Statik Stabilite Marjı:** CP-CG arası kalibre cinsinden kararlılık doğrulaması.
+
+```bash
+python analysis/ballistics/water_exit_and_rocket_trajectory.py
+```
+
+---
+
+### 5. `scoring/competition_score_calculator.py`
+* **2026 V1.6 Resmi Puanlama Modeli:** Rapor (270), Ebat Bonusu ($\le 800\text{ mm} \times 150\text{ mm} \rightarrow +30$), Aşama 1 (300, baraj 150) ve Aşama 2 (400 + $<80$ süre bonusu, ödül barajı 300) hesaplamaları.
+
+```bash
+python analysis/scoring/competition_score_calculator.py
+```
