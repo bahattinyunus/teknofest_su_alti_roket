@@ -26,10 +26,10 @@
 1. [Bu Deponun Amacı ve Açık Kaynak Vizyonu](#-bu-deponun-amacı-ve-açık-kaynak-vizyonu)
 2. [Kapsamlı Mühendislik Rehberi ve Vaka Analizi](#-kapsamlı-mühendislik-rehberi-ve-vaka-analizi)
 3. [Öne Çıkan Referans Mimari Özellikleri](#-öne-çıkan-referans-mimari-özellikleri)
-4. [Yarışma Konsepti ve Görev Profilleri (Roketsan Şartnamesi)](#-yarışma-konsepti-ve-görev-profilleri-roketsan-şartnamesi)
-5. [🌍 Küresel Yarışmalar ve Karşılaştırmalı Ekosistem Analizi](#-küresel-yarışmalar-ve-karşılaştırmalı-ekosistem-analizi)
+4. [Yarışma Konsepti, 2026 V1.6 Şartname Kısıtları ve Görev Profilleri](#-yarışma-konsepti-2026-v16-şartname-kısıtları-ve-görev-profilleri)
+5. [🇹🇷 Yerel/Ulusal & 🌍 Küresel Yarışmalar ve Rakip Takımlar Analizi](#-yerelulusal--küresel-yarışmalar-ve-rakip-takımlar-analizi)
 6. [🔍 Karşılaştırmalı Rakip ve Sistem Mimarisi Matrisi](#-karşılaştırmalı-rakip-ve-sistem-mimarisi-matrisi)
-7. [💻 Açık Kaynak Global Referans Projeler ve Kod Depoları](#-açık-kaynak-global-referans-projeler-ve-kod-depoları)
+7. [💻 Açık Kaynak Global & Ulusal Referans Kod Depoları Kütüphanesi](#-açık-kaynak-global--ulusal-referans-kod-depoları-kütüphanesi)
 8. [📐 Torpido Hidrodinamiği ve Kontrol Kanatçığı Analizi: Haç (+) vs X-Rudder (X)](#-torpido-hidrodinamiği-ve-kontrol-kanatçığı-analizi-haç--vs-x-rudder-x)
 9. [🚀 Su-Hava Faz Geçişi ve Balistik Roket Ateşleme Fiziği](#-su-hava-faz-geçişi-ve-balistik-roket-ateşleme-fiziği)
 10. [🔌 Referans Donanım ve Aviyonik Topolojisi](#-referans-donanım-ve-aviyonik-topolojisi)
@@ -70,51 +70,54 @@ Su altı roketi konsepti; geleneksel ROV (Remotely Operated Vehicle) sistemlerin
 
 ---
 
-## 🎯 Yarışma Konsepti ve Görev Profilleri (Roketsan Şartnamesi)
+## 🎯 Yarışma Konsepti, 2026 V1.6 Şartname Kısıtları ve Görev Profilleri
 
-Roketsan Su Altı Roketi Yarışması; standart ROV sistemlerinden farklı olarak kapsül atım ve torpido dinamiğine dayanır. Yan iticiler veya hovering yasaktır; yönelim 4 kontrol kanatçığıyla (+ veya X konfigürasyonu), itki ise tek bir fırçasız motorla sağlanır.
+ROKETSAN yürütücülüğündeki **TEKNOFEST 2026 Su Altı Roket Yarışması (V1.6)**; standart ROV sistemlerinden farklı olarak kapsül atım ve torpido dinamiğine dayanır. Yan iticiler veya hovering yasaktır; yönelim kuyruktaki **4 simetrik kontrol kanatçığıyla** (`+` veya `X`), itki ise **net torku sıfırlayan** kuyruk pervane konfigürasyonuyla sağlanır.
+
+### 2026 V1.6 Kritik Teknik ve Güvenlik Kısıtları
+* **Boyut & Ebat Bonusu (30 Puan):** Maks. $1000\text{ mm}$ boy, $200\text{ mm}$ çap ($1000\times350\times350\text{ mm}$ yüzey zarfı). **Boy $\le 800\text{ mm}$ (+15 puan)** ve **Çap $\le 150\text{ mm}$ (+15 puan)**.
+* **Basınç & Sızdırmazlık:** **10 m derinlik**, min. **1.5 Emniyet Katsayısı** (FEA/el hesabı KTR'de zorunlu), IP68 dış bağlantılar, motor kablolarında denizcilik epoksisi, 3D plastiğe diş açma yasağı (insert/helicoil şart).
+* **İtki & Güvenlik:** 12 mm test çubuğu geçmeyecek pervane ızgarası, **ayrı Enerjilendirme ve Acil Durdurma butonları** ($50\times50\text{ mm}$ kırmızı etiket), enerjilendirmeden **en az 60 sn sonra** motor aktivasyonu, hareketten **10 sn önce** başlayan su altı pinger/buzzer, enerjik maddesiz mekanik kapak ayırma.
+* **Puanlama (Toplam 1000 + <80 Bonus):** Rapor & Teknik Değerlendirme (**270**), Ebat (**30**), Aşama 1 (**300**, baraj: 150), Aşama 2 (**400** + <80 süre bonusu; ödül sıralaması için min. 300 puan şartı).
 
 ```mermaid
 flowchart TD
-    subgraph "Görev 1: Otonom Seyir & Geri Dönüş (300 Puan)"
-        G1_A[Başlangıç Çizgisi] -->|50m Su Altı Otonom Seyir| G1_B[Hedef Nokta]
-        G1_B -->|180° Keskin Dönüş Manevrası| G1_C[Geri Dönüş Seyri]
-        G1_C -->|50m Geri Seyir| G1_D[Başlangıç Noktasına Varış & Motor Stop]
+    subgraph "Aşama 1: Otonom Seyir & Geri Dönüş (300 Puan / 3 dk)"
+        G1_A["Başlangıç (2m Derinlik)"] -->|10m Düz Seyir → Süre Başlar| G1_B["50m+ Uzaklaşma"]
+        G1_B -->|180° Dönüş Manevrası| G1_C["10m Bitiş Çizgisine Dönüş"]
+        G1_C -->|Enerji Kes + Pozitif Sephiye| G1_D["Yüzeye Çıkış & Kurtarma (90 Puan)"]
     end
 
-    subgraph "Görev 2: Yunuslama & Roket Ateşleme (400 Puan)"
-        G2_A[Otonom Seyir] -->|Hedef Güvenli Bölge| G2_B["Yunuslama Manevrası (Pitching)"]
-        G2_B -->|Sathına Çıkış| G2_C[Yüzeye Ulaşma]
-        G2_C -->|Mekanik Kapak Açılışı| G2_D[Faydalı Yük Hazırlığı]
-        G2_D -->|Otonom Ateşleme| G2_E[Model Roket Fırlatılışı 🚀]
+    subgraph "Aşama 2: Yunuslama & Roket Ateşleme (400+80 Puan / 1 dk)"
+        G2_A["30m Kıyıya Dik Seyir"] -->|Güvenli Atış Bölgesi| G2_B["Yunuslama (> +30° Pitch)"]
+        G2_B -->|Satha Güvenli Çıkış| G2_C["Enerjik Maddesiz Kapak Açma"]
+        G2_C -->|Otonom Ateşleme| G2_D["Model Roket Fırlatılışı + Sızdırmazlık 🚀"]
     end
 ```
 
 ---
 
-## 🌍 Küresel Yarışmalar ve Karşılaştırmalı Ekosistem Analizi
+## 🇹🇷 Yerel/Ulusal & 🌍 Küresel Yarışmalar ve Rakip Takımlar Analizi
 
-Su altı otonomisi alanında dünya genelinde düzenlenen önde gelen yarışmalar ile TEKNOFEST / Roketsan Su Altı Roketi Yarışması arasındaki temel konsept, dinamik ve mühendislik farkları aşağıda özetlenmiştir:
+> 🔎 **2026 Şartnamesine Göre Detaylı Takım & Açık Kaynak Vaka Analizi için:**  
+> 👉 **[docs/COMPETITOR_ANALYSIS_2026.md](docs/COMPETITOR_ANALYSIS_2026.md)**
 
-### 1. TEKNOFEST & Roketsan Su Altı Roketi (Türkiye)
-- **Tasarım Felsefesi:** Torpido formu zorunluluğu, tek eksenli BLDC ana itki motoru ve 4 adet aerodinamik kontrol yüzeyi (kanatçık).
-- **Benzersiz Zorluk:** Yan itici kullanımı ve suda asılı kalma (*hovering*) kesinlikle yasaktır. Araç, uçak aerodinamiğine benzer şekilde yalnızca ileri hız ($v_x > 0$) varken kontrol momenti üretebilir.
-- **Görev Özgünlüğü:** Su altından su sathına yüksek açıyla yunuslama (*pitch-up*), yüzey gerilimini yırtarak çıkış, mekanik kapak açma ve su üzerinde kuru model roketi otonom ateşleme. Bu konsept, savunma sanayisindeki **denizaltı kapsül fırlatma sistemlerini (SLCM / Kapsüllü Seyir Füzesi)** simüle eder.
+### 1. 🇹🇷 Yerel ve Ulusal Yarışmalar ile Öne Çıkan Türk Takımları
+* **TEKNOFEST & ROKETSAN Su Altı Roket Yarışması (Mavi Vatan):**
+  * **İTÜ Sungur Roket Takımı (*Hayalet*):** 2025 Türkiye 3.sü, **2026 Türkiye 1.si** — iki görevi tam otonom tamamlayıp $+30^\circ$ yunuslama ile roket ateşleyen öncü ekip.
+  * **BELUGA FoF (Adana ATÜ — *SEDASEF*):** **En Özgün Tasarım Ödülü** — balina yüzgeci tüberkül kanatçık ve toroidal pervane tasarımı.
+  * **KGM Kuara SAR (Gazi Üni. — *Mavzer V2.0*):** **En İyi Takım Ruhu Ödülü** — 3D baskı odaklı hızlı prototipleme ve navtronik mimarisi.
+  * **BTÜ MATRO (*Zemheri*)** (2026 KTR Türkiye 4.sü, Final 9.su), **GAÜN *Tulpar*** (2025-2026 üst üste finalist), **SARATECH**, **Genç Kalyon SAR**, **Kapsül Mavi Roket**, **Falcon SAR**.
+* **TEKNOFEST İnsansız Su Altı Sistemleri (İSS / ASELSAN):**
+  * **2025 İleri Kategori Podyum:** 1. *Kapsül Raclab Nova* (Konya Teknik), 2. *Kılavuz Aura AUV* (Kocaeli Üni.), 3. *Taluy Dynamics* (İTÜ).
+  * **Köklü Üniversite Ekipleri:** **İTÜ AUV** (*Taluy*, *Turkuaz*), **İTÜ ROV** (*Pruva* — MATE ROV tecrübeli), **YTÜ** (*Velaryon* serisi), **ODTÜ** su altı takımları.
+* **Çapraz Mühendislik Yarışmaları:** **TEKNOFEST Roket Yarışması** (piroteknik ateşleme, aviyonik, yer istasyonu) ve **TEKNOFEST İnsansız Deniz Aracı (İDA)** (deniz sızdırmazlığı, LOS güdüm).
 
-### 2. RoboSub (RoboNation / ONR — San Diego TRANSDEC, ABD)
-- **Tasarım Felsefesi:** Genellikle 6 ila 8 serbestlik dereceli, vektörel iticilere sahip açık çerçeveli (open-frame) kutu tipi AUV'ler.
-- **Görevler:** Akustik pinger takibi, kapılardan geçiş, görüntü işleme ile şamandıra tanıma, manipülatörle ağırlık bırakma ve basınçlı hava ile küçük torpido/marker atımı.
-- **Kıyaslama:** Düşük seyir hızı ($0.5 - 1.0\text{ m/s}$), yüksek manevra kabiliyeti (yerinde sıfır yarıçaplı dönebilme ve derinlikte sabit asılı kalabilme), yüksek sürtünme katsayısı ($C_d \approx 0.8 - 1.2$). Torpido hidrodinamiği aranmaz.
-
-### 3. SAUVC (Singapore AUV Challenge — Singapur / IEEE OES)
-- **Tasarım Felsefesi:** Havuz ortamı için optimize edilmiş, kompakt, 4-6 iticili otonom su altı robotları.
-- **Görevler:** Sarı kapıdan otonom geçiş, su altı akustik pinger lokasyonu, golf topunu hedef kovaya bırakma.
-- **Kıyaslama:** Görüntü işleme (OpenCV/YOLO) ve akustik seyrüsefer odaklıdır. Dinamik yüzey çıkışı ve roket ateşleme gibi balistik faz geçişleri bulunmaz.
-
-### 4. European Robotics League (ERL) Emergency / RAMI (La Spezia, İtalya — NATO CMRE)
-- **Tasarım Felsefesi:** Açık deniz ve liman altyapılarında arama-kurtarma ve endüstriyel denetim yürüten büyük ölçekli AUV ve hibrit ROV'lar.
-- **Görevler:** Boru hattı izleme, akustik haritalama, enkaz tespiti ve çoklu robot işbirliği.
-- **Kıyaslama:** Ağır sensör yükü (DVL, multibeam sonar, USBL). Hızlı manevra ve torpido kontrolünden ziyade uzun menzilli dayanıklılık ön plandadır.
+### 2. 🌍 Uluslararası Benzer Yarışmalar
+* **RoboSub (RoboNation / ONR, ABD):** 6-8 iticili açık çerçeveli AUV'ler; akustik pinger, görüntü işleme ve küçük torpido atımı. Öncü takımlar: *CUAUV (Cornell)*, *Stanford-AUV*, *BumblebeeAS (NUS)*, *AUV-IITB*, *DukeRobotics*, *UF-MIL*, *Vortex NTNU*.
+* **SAUVC (IEEE OES, Singapur):** Kompakt, düşük maliyetli AUV'ler (*Hydronautics*, *OpenMantaClaus*).
+* **RAMI (NATO CMRE, İtalya) & TAC Challenge (Norveç):** Gerçek açık deniz/fiyort koşullarında otonom denetim ve kenetlenme (*LABUST*, *Vortex NTNU*).
+* **MATE ROV & International Submarine Races (ISR):** Yüksek güvenilirlikli su altı elektroniği (*Cabrillo*, *Murex*, *İTÜ ROV*) ve saf torpido gövde hidrodinamiği (*UMiami ASME*).
 
 ---
 
@@ -137,29 +140,38 @@ Su altı otonomisi alanında dünya genelinde düzenlenen önde gelen yarışmal
 
 ---
 
-## 💻 Açık Kaynak Global Referans Projeler ve Kod Depoları
+## 💻 Açık Kaynak Global & Ulusal Referans Kod Depoları Kütüphanesi
 
-Dünya genelinde üniversite takımlarının ve araştırma enstitülerinin açık kaynak olarak yayımladığı, su altı otonomisi ve gömülü seyrüsefer için rehber niteliğindeki seçkin depolar:
+Dünya genelinde ve Türkiye'de üniversite takımlarının, araştırma enstitülerinin ve açık kaynak topluluklarının yayımladığı, su altı roketi geliştirme sürecinde doğrudan referans alınabilecek seçkin depolar:
 
-### 1. Gömülü Yazılım ve Donanım Katmanı
-* **[Stanford AUV — RoboSub Repository](https://github.com/Stanford-AUV/RoboSub):**  
-  Stanford Üniversitesi'nin ROS 2 tabanlı otonom yazılım kümesi. Teensy ve mikrodenetleyici tabanlı düşük seviyeli aktüatör PWM üretimi, IMU/DVL donanım soyutlama katmanı (`hardware`) ve görev planlayıcı modülleri içerir.
-* **[McGill Robotics — Douglas AUV (auv-embedded-2026)](https://github.com/mcgill-robotics/auv-embedded-2026):**  
-  McGill Üniversitesi'nin RoboSub yarışma aracı için sıfırdan geliştirdiği C/C++ gömülü yazılım mimarisi. Düşük seviyeli sensör filtreleme ve yarışma odaklı firmware yapısı için ideal bir referanstır.
-* **[Palouse RoboSub — Embedded Monorepo](https://github.com/palouse-robosub):**  
-  Özel PCB tasarımları, RP2350 ve ARM tabanlı güç kontrol kartları için C++ gömülü kütüphaneleri barındırır.
-* **[UF-MIL — SubjuGator / mil](https://github.com/uf-mil/mil):**  
-  Florida Üniversitesi'nin 20 yılı aşkın süredir geliştirdiği efsanevi AUV kod tabanı. Düşük seviye mikrodenetleyici kodlarından gelişmiş doğrusal olmayan kontrol algoritmalarına kadar devasa bir kütüphanedir.
-* **[OSU-UWRT — Riptide Setup](https://github.com/osu-uwrt/riptide_setup):**  
-  Ohio State Üniversitesi su altı robotik takımının donanım arayüzleri, EKF sensör füzyonu ve motor tahsis katmanlarını barındıran mimarisi.
+### 1. Torpido Formlu AUV, 6-DoF Hidrodinamik ve GNC (En Doğrudan Referanslar)
+* **[cybergalactic/PythonVehicleSimulator](https://github.com/cybergalactic/PythonVehicleSimulator) & [FossenHandbook](https://github.com/cybergalactic/FossenHandbook):** Thor I. Fossen (NTNU) tarafından hazırlanan, içerisinde doğrudan **`torpedo.py`** ve **`remus100.py`** 6-DoF doğrusal olmayan hidrodinamik ve kanatçık kontrol modellerini barındıran altın standart kütüphane.
+* **[smarc-project](https://github.com/smarc-project) (KTH İsveç — SAM & Lolo AUV):** Torpido formlu, eş eksenli ters yönlü çift pervaneli ve LCG/TCG trim kontrollü SAM AUV'nin ROS/ROS 2 kontrol ve Stonefish simülasyon depoları.
+* **[MBARI LRAUV](https://github.com/mbari-org) & [MOOS-IvP](https://github.com/moos-ivp) (MIT):** Uzun menzilli torpido AUV'ler (Tethys, REMUS, Bluefin) için C++ otonomi ve güdüm mimarileri.
+* **[dsor-isr](https://github.com/dsor-isr) & [COLA2 (UdG)](https://github.com/udg-cirs):** Akış çizgili AUV'ler için katmanlı GNC yığınları.
+* **[shahab199271/Modeling-and-Simulation-of-an-Autonomous-Underwater-Vehicle--Matlab-and-Python](https://github.com/shahab199271/Modeling-and-Simulation-of-an-Autonomous-Underwater-Vehicle--Matlab-and-Python):** MATLAB/Python 6-DoF AUV hidrodinamik ve kontrolcü modellemesi.
 
-### 2. Rehberlik, Seyrüsefer ve Kontrol (GNC) Kütüphaneleri
-* **[Vortex NTNU — AUV GNC Repository](https://github.com/vortexntnu/vortex-auv):**  
-  Norveç Bilim ve Teknoloji Üniversitesi (NTNU) tarafından sürdürülen, otonom deniz araçları için rehberlik, seyrüsefer ve kontrol (GNC), durum kestirimi ve dinamik konumlandırma kütüphanesi.
-* **[auvsociety/sauvc-simulations](https://github.com/auvsociety/sauvc-simulations):**  
-  Singapur SAUVC yarışma havuzu ve araç kinematiği için geliştirilmiş 6-DoF simülasyon ortamı.
-* **[ArduSub / Blue Robotics](https://github.com/ArduPilot/ardupilot/tree/master/ArduSub):**  
-  Dünyanın en yaygın açık kaynak su altı otopilotu. (Not: ArduSub çoklu iticili kutu tipi araçlar için tasarlanmıştır; torpido tipi kanatçık mikserleri için modifiye edilmesi gerekir).
+### 2. Gömülü Uçuş Bilgisayarı (STM32/C++), ESKF ve Roket Ateşleme/Balistik
+* **[catsystems/cats-embedded](https://github.com/catsystems/cats-embedded):** ETH Zürich ARIS kökenli STM32 + FreeRTOS tabanlı roket uçuş bilgisayarı firmware'i, durum makinesi (FSM), piroteknik ateşleme ve kara kutu kaydı.
+* **[AltusMetrum/altos](https://github.com/AltusMetrum/altos):** Yüksek güçlü roketler için açık kaynak işletim sistemi ve güvenli ateşleme mantığı.
+* **[PX4/PX4-ECL](https://github.com/PX4/PX4-ECL):** Donanımdan bağımsız C++ EKF2/ESKF sensör füzyonu kütüphanesi.
+* **[RocketPy-Team/RocketPy](https://github.com/RocketPy-Team/RocketPy) & [OpenRocket/openrocket](https://github.com/OpenRocket/openrocket):** Su yüzeyinden çıkış sonrası model roketin 6-DoF yörünge, kararlılık (CG/CP) ve Monte Carlo analizi.
+* **[koesan/Teknofest_roket_ana_aviyonik_kodu](https://github.com/koesan/Teknofest_roket_ana_aviyonik_kodu) & [atalayroket/atalay_aviyoniksistem](https://github.com/atalayroket/atalay_aviyoniksistem):** TEKNOFEST Roket Yarışması aviyonik ve yer istasyonu örnekleri.
+
+### 3. Su Altı Fizik Simülatörleri
+* **[patrykcieslak/stonefish](https://github.com/patrykcieslak/stonefish) & [stonefish_ros2](https://github.com/patrykcieslak/stonefish_ros2):** C++ / Bullet tabanlı gerçekçi hidrodinamik ve optik simülatörü.
+* **[BYU-HoloOcean](https://github.com/BYU-HoloOcean) & [Field-Robotics-Lab/dave](https://github.com/Field-Robotics-Lab/dave):** Unreal Engine ve Gazebo tabanlı yüksek doğruluklu AUV simülasyon ortamları.
+* **[uuvsimulator/uuv_simulator](https://github.com/uuvsimulator/uuv_simulator) & [mathworks-robotics/RoboSub-Virtual-Environment](https://github.com/mathworks-robotics/RoboSub-Virtual-Environment):** Gazebo/ROS ve MATLAB/Simulink 6-DoF simülasyonları.
+
+### 4. 🇹🇷 Türkiye'den Açık Kaynak Su Altı & TEKNOFEST Depoları
+* **[itu-auv/teknofest-simulator](https://github.com/itu-auv/teknofest-simulator) & [uuv-simulator-guide](https://github.com/itu-auv/uuv-simulator-guide):** İTÜ AUV'nin TEKNOFEST su altı simülatörü ve rehberi.
+* **[iturov](https://github.com/iturov):** İTÜ ROV takımının MATE ROV araç yazılım depoları.
+* **[ersozberk/underwater-robotics-research](https://github.com/ersozberk/underwater-robotics-research) & [Mehmet6300/AUV-Hardware-Architecture](https://github.com/Mehmet6300/AUV-Hardware-Architecture):** Görüntü işleme, sensör füzyonu ve TEKNOFEST AUV güç/donanım mimarisi.
+* **[SeferCinar/awasome-teknofest](https://github.com/SeferCinar/awasome-teknofest) & [T3 Gemstone Docs](https://t3-foundation.github.io/gemstone-docs/):** TEKNOFEST açık kaynak derlemeleri ve yerli donanım dokümantasyonu.
+
+### 5. Akustik Konumlandırma (Hidrofon/TDOA) & Uluslararası Yarışma Takımları
+* **Akustik & Navigasyon:** [rsasaki0109/aqua_localization](https://github.com/rsasaki0109/aqua_localization) (ROS 2 DVL+IMU+Derinlik), [JohnZacharyNash/HAL-Hydrophone-Acoustic-Localisation](https://github.com/JohnZacharyNash/HAL-Hydrophone-Acoustic-Localisation), [Abhicoder1999/TDOA-Hydrophones](https://github.com/Abhicoder1999/TDOA-Hydrophones), [VarunPwr/Hydrophone](https://github.com/VarunPwr/Hydrophone) (C MUSIC DOA), [ucnl/WAYU](https://github.com/ucnl/WAYU).
+* **RoboSub / SAUVC / MATE / RAMI Takımları:** [cuauv/software](https://github.com/cuauv/software) (Cornell), [Stanford-AUV/robosub](https://github.com/Stanford-AUV/robosub), [DukeRobotics/robosub-ros2](https://github.com/DukeRobotics/robosub-ros2), [gt-marine-robotics-group/Pontus](https://github.com/gt-marine-robotics-group/Pontus), [auv-iitb](https://github.com/auv-iitb), [BumblebeeAS](https://github.com/BumblebeeAS) (NUS), [mcgill-robotics/auv-embedded-2026](https://github.com/mcgill-robotics/auv-embedded-2026), [uf-mil/mil](https://github.com/uf-mil/mil), [osu-uwrt/riptide_release](https://github.com/osu-uwrt/riptide_release), [vortexntnu/vortex-auv](https://github.com/vortexntnu/vortex-auv), [hydronautics-team/stingray](https://github.com/hydronautics-team/stingray), [OpenMantaClaus](https://github.com/OpenMantaClaus), [murexrobotics/murex-2024](https://github.com/murexrobotics/murex-2024), [labust/rami-marine-deployment](https://github.com/labust/rami-marine-deployment), [ArduSub](https://github.com/ArduPilot/ardupilot/tree/master/ArduSub).
 
 ---
 
@@ -369,9 +381,10 @@ teknofest_su_alti_roket/
 ├── .github/
 │   └── workflows/ci.yml         # GitHub Actions otomatik test ve CI/CD hattı
 ├── docs/
-│   ├── ENGINEERING_ANATOMY.md   # Şampiyon Roketin Mühendislik Anatomisi (Detaylı Vaka Raporu)
-│   ├── specs/                   # Yarışma şartnameleri (Roketsan V1.2)
-│   └── reports/                 # OTR, KTR ve Final tasarım rapor şablonları
+│   ├── ENGINEERING_ANATOMY.md      # Şampiyon Roketin Mühendislik Anatomisi (Detaylı Vaka Raporu)
+│   ├── COMPETITOR_ANALYSIS_2026.md # 2026 V1.6 Şartnamesi Odağında En Yakın Takımlar & Açık Kaynak Analizi
+│   ├── specs/                      # Yarışma şartnameleri (Roketsan 2026 V1.6)
+│   └── reports/                    # OTR, KTR ve Final tasarım rapor şablonları
 ├── firmware/                    # STM32F407VG + FreeRTOS + FOTA Üretim Kodları
 │   ├── include/                 # Header dosyaları (ESKF, Control Allocation, PID, Sürücüler)
 │   ├── src/                     # C/C++ kaynak kodları (Gatekeeper, Görev Yöneticisi)
