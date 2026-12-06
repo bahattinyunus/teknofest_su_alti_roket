@@ -525,3 +525,7 @@ Bu proje **[MIT Lisansı](LICENSE)** altında lisanslanmıştır.
   <b>Designed for Reliability, Engineered for the Deep.</b><br>
   Tüm <b>TEKNOFEST & Roketsan Su Altı Roketi</b> Takımlarına Başarılar Dileriz! 🚀🌊
 </div>
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
