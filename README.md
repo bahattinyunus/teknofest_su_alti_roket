@@ -1,3 +1,7 @@
+<!-- TEKNOFEST-REPOSITORY-NAME:START -->
+> **Canonical repository:** `teknofest-su-alti-roketi-yildirim`
+<!-- TEKNOFEST-REPOSITORY-NAME:END -->
+
 <p align="center">
   <a href="https://www.teknofest.org/">
     <img src="https://img.shields.io/badge/TEKNOFEST_PROJECT-ARAT_DYNAMICS-0B3D91?style=for-the-badge" alt="TEKNOFEST Project by Arat Dynamics" />
@@ -14,7 +18,7 @@
   ### *Advanced Autonomous Underwater Rocket Framework for All Teams*
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![CI Pipeline](https://github.com/bahattinyunus/teknofest_su_alti_roket/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest_su_alti_roket/actions/workflows/ci.yml)
+  [![CI Pipeline](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml)
   [![Platform: STM32F407](https://img.shields.io/badge/MCU-STM32F407VG%20%28ARM%20Cortex--M4F%29-007ACC?style=flat-square&logo=stmicroelectronics)](electronics/pinout.md)
   [![RTOS: FreeRTOS](https://img.shields.io/badge/RTOS-FreeRTOS%20%2B%20DMA-00A98F?style=flat-square)](docs/ENGINEERING_ANATOMY.md)
   [![FOTA: ESP32-S3](https://img.shields.io/badge/FOTA-ESP32--S3%20%28Web%20%26%20Blackbox%29-E94E32?style=flat-square)](docs/ENGINEERING_ANATOMY.md#5-kablosuz-güncelleme-mimarisi-esp32-s3-ile-fota-ve-kara-kutu-blackbox)
@@ -420,7 +424,7 @@ python sim/six_dof_dynamics.py
 ## 📂 Proje Dizin Yapısı
 
 ```text
-teknofest_su_alti_roket/
+teknofest-su-alti-roketi-yildirim/
 ├── .github/
 │   └── workflows/ci.yml         # GitHub Actions otomatik test ve CI/CD hattı
 ├── docs/
